@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For My Little Creature <3 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6eb, #ffe6f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 300px;
+    position: relative;
+}
+
+h2 {
+    color: #e60073;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+}
+
+.yes {
+    background-color: #ff4da6;
+    color: white;
+}
+
+.no {
+    background-color: #ffb3d9;
+    position: relative;
+}
+
+input {
+    padding: 8px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+    <h2>Masukkan Nama Kamu 💌</h2>
+    <input type="text" id="nameInput" placeholder="Your name..."><br><br>
+    <button onclick="checkName()">Submit 💕</button>
+</div>
+
+<script>
+const allowedNames = [
+    "caitlin kineishia adderson",
+    "elin",
+    "ketlin",
+    "caitlin",
+    "bobagel",
+    "boba"
+];
+
+function checkName() {
+    const name = document.getElementById("nameInput").value
+        .toLowerCase()
+        .trim();
+
+    if (name === "") {
+        alert("Masukkan namanya dulu dong 💌");
+        return;
+    }
+
+    if (!allowedNames.includes(name)) {
+        alert("SIAPA KAMU! AKSES DITOLAK 😠");
+        document.getElementById("nameInput").value = "";
+        return;
+    }
+
+    showValentine();
+}
+
+function showValentine() {
+    const app = document.getElementById("app");
+    app.innerHTML = `
+        <h2>💖 Would you like to be my Valentine? 💖</h2>
+        <button class="yes" onclick="sayYes()">Yes 💘</button>
+        <button class="no" id="noBtn">No 😢</button>
+    `;
+
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * 150 - 75;
+        const y = Math.random() * 150 - 75;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+}
+
+function sayYes() {
+    const app = document.getElementById("app");
+    app.innerHTML = `
+        <h2>Woooo!! 💖<br>You are my Valentine <3</h2>
+    `;
+}
+</script>
+
+</body>
+</html>
